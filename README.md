@@ -70,6 +70,14 @@ sqllocaldb start MSSQLLocalDB
 .\Invoke-SqlScripts.ps1 -ConnectionString "Server=localhost;Integrated Security=true;TrustServerCertificate=true"
 ```
 
+**Opción C — base con otro nombre** (instalación aislada; combínela con A o B):
+
+```powershell
+.\Invoke-SqlScripts.ps1 -DatabaseName "MiBaseDePrueba"
+```
+
+Si usa otro nombre, la cadena de conexión de la API debe usar ese mismo `Database=` (ver más abajo).
+
 También puede ejecutar los cuatro archivos con `sqlcmd` o SSMS (el separador `GO` lo interpreta el cliente).
 
 ### Cadena de conexión
