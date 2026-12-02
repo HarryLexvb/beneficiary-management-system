@@ -14,11 +14,18 @@ interface ModalProps {
 export function Modal({ title, onClose, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
+  // Elemento que tenía el foco al abrir (el botón que abrió el diálogo), para devolvérselo al cerrar.
+  const openerRef = useRef(document.activeElement)
 
   useEffect(() => {
     const dialog = dialogRef.current
+    const opener = openerRef.current
     if (dialog && !dialog.open) dialog.showModal()
-    return () => dialog?.close()
+    return () => {
+      // Al desmontarse, el navegador no devuelve el foco por sí solo. No se llama a dialog.close():
+      // dispararía onClose y el padre cerraría el diálogo (p. ej. en el doble montaje de StrictMode).
+      if (opener instanceof HTMLElement) opener.focus()
+    }
   }, [])
 
   return (

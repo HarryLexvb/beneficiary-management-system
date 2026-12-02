@@ -84,12 +84,12 @@ internal static class TestData
     public static BeneficiaryRequest ValidRequest(
         string? firstNames = "Juan Carlos", string? lastNames = "Pérez García", int? documentId = 1,
         string? number = "01234567", DateOnly? birthDate = null, string? sex = "M") => new()
-    {
-        FirstNames = firstNames,
-        LastNames = lastNames,
-        IdentityDocumentId = documentId,
-        DocumentNumber = number,
-        BirthDate = birthDate ?? new DateOnly(1995, 5, 20),
-        Sex = sex
-    };
+        {
+            FirstNames = firstNames,
+            LastNames = lastNames,
+            IdentityDocumentId = documentId,
+            DocumentNumber = number,
+            BirthDate = birthDate ?? new DateOnly(1995, 5, 20),
+            Sex = sex
+        };
 }
