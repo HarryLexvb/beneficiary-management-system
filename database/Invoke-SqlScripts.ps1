@@ -4,10 +4,14 @@
   Uso (Windows PowerShell 5.1):
     .\Invoke-SqlScripts.ps1
     .\Invoke-SqlScripts.ps1 -ConnectionString "Server=localhost;Integrated Security=true;TrustServerCertificate=true"
+    .\Invoke-SqlScripts.ps1 -DatabaseName "MiBaseDePrueba"   # base aislada con otro nombre
   La cadena debe apuntar a la instancia (se conecta a master; los scripts hacen USE de la base).
+  Si usa otro -DatabaseName, la cadena de conexion de la API debe usar ese mismo nombre.
 #>
 param(
     [string]$ConnectionString = "Server=(localdb)\MSSQLLocalDB;Integrated Security=true;",
+    [ValidatePattern('^[A-Za-z_][A-Za-z0-9_]*$')]
+    [string]$DatabaseName = "BeneficiaryManagementDb",
     [string[]]$Files = @("01_create_database.sql", "02_create_tables.sql", "03_seed_identity_documents.sql", "04_stored_procedures.sql")
 )
 
@@ -19,6 +23,8 @@ try {
     foreach ($file in $Files) {
         $path = Join-Path $PSScriptRoot $file
         $sql = [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8)
+        # Los scripts usan el nombre por defecto; se sustituye solo si se pidio otro.
+        $sql = $sql.Replace("BeneficiaryManagementDb", $DatabaseName)
         $batches = [regex]::Split($sql, "(?im)^\s*GO\s*$") | Where-Object { $_.Trim() -ne "" }
         foreach ($batch in $batches) {
             $command = $connection.CreateCommand()
