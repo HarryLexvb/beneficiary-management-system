@@ -4,6 +4,10 @@ Aplicación full stack para registrar, consultar, editar y eliminar beneficiario
 
 > Proyecto de evaluación técnica. No es un producto oficial de ninguna empresa.
 
+## Navegación
+
+[Alcance](#alcance) · [Stack](#stack) · [Arquitectura](#arquitectura) · [Instalación](#requisitos-previos) · [API](#api) · [Pruebas](#pruebas) · [Reporte de validación y mejoras](docs/VALIDACION.md)
+
 ## Alcance
 
 - CRUD de beneficiarios con base de datos SQL Server real (sin datos simulados).
@@ -29,6 +33,21 @@ No incluye (fuera de alcance): autenticación, paginación, búsqueda, administr
 React → API REST → Controller → Service → Repository → Dapper → Stored Procedure → SQL Server
 ```
 
+```mermaid
+flowchart LR
+    UI[React + TypeScript] -->|Fetch / JSON| API[ASP.NET Core Controllers]
+    UI --- QUERY[TanStack Query: caché e invalidación]
+    API --> SERVICE[Services: casos de uso]
+    SERVICE --> VALIDATOR[Validators: reglas de negocio]
+    SERVICE --> REPO[Repositories: Dapper]
+    REPO --> SP[Stored procedures]
+    SP --> DB[(SQL Server)]
+```
+
+Es una arquitectura por capas dentro de una única API, con inyección de dependencias por interfaces. El frontend se organiza por funcionalidad; los hooks gestionan consultas y mutaciones, los servicios encapsulan HTTP y los componentes presentan los datos.
+
+El modelo relaciona `DocumentoIdentidad` (1) con `Beneficiario` (N) mediante `DocumentoIdentidadId`. El catálogo define `Longitud`, `SoloNumeros` y `Activo`; la restricción compuesta `(DocumentoIdentidadId, NumeroDocumento)` garantiza la unicidad incluso ante concurrencia.
+
 - **Controllers**: HTTP, DTOs y códigos de estado. Sin lógica de negocio.
 - **Services**: casos de uso y reglas de negocio; devuelven un `ServiceResult` (éxito, inválido, no encontrado, conflicto).
 - **Repositories**: ejecutan los stored procedures con Dapper y parámetros tipados.
@@ -44,6 +63,7 @@ beneficiary-management/
 
 ## Requisitos previos
 
+- Clonar el repositorio: `git clone https://github.com/HarryLexvb/beneficiary-management.git` y entrar con `cd beneficiary-management`.
 - Windows con SQL Server **LocalDB** (instancia `MSSQLLocalDB`) **o** cualquier instancia de SQL Server.
 - .NET SDK capaz de compilar `net8.0` y runtime **ASP.NET Core 8** instalado.
 - Node.js 20.19 o superior y npm.
@@ -158,4 +178,6 @@ cd backend;  dotnet test           # reglas de validación y servicios (fakes ma
 cd frontend; npm run test          # validación dinámica del formulario
 ```
 
-Las pruebas de integración con SQL Server (CRUD completo, restricciones, concurrencia) se ejecutan manualmente contra la API en marcha y la base de datos dedicada.
+GitHub Actions ejecuta las pruebas del backend y lint, pruebas y compilación del frontend en cada push y pull request. No necesita credenciales de base de datos porque los tests unitarios usan fakes.
+
+Las pruebas de integración con SQL Server (CRUD completo, restricciones, concurrencia) se ejecutan manualmente contra la API en marcha y una base de datos dedicada; no forman parte del workflow. Los resultados ejecutados, las limitaciones y las mejoras priorizadas están en el [reporte de validación](docs/VALIDACION.md).
