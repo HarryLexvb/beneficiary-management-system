@@ -1,0 +1,22 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Environment / secrets
+.env
+.env.local
+appsettings.*.local.json
+secrets.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
