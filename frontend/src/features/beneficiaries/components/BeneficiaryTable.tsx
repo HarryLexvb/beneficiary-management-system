@@ -24,12 +24,12 @@ export function BeneficiaryTable({ beneficiaries, onEdit, onDelete }: Beneficiar
             <th scope="col" className="px-4 py-3">N.º de documento</th>
             <th scope="col" className="px-4 py-3">Fecha de nacimiento</th>
             <th scope="col" className="px-4 py-3">Sexo</th>
-            <th scope="col" className="px-4 py-3 text-right">Acciones</th>
+            <th scope="col" className="sticky right-0 bg-slate-50 px-4 py-3 text-right">Acciones</th>
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100 text-slate-800">
           {beneficiaries.map((b) => (
-            <tr key={b.id} className="hover:bg-slate-50">
+            <tr key={b.id} className="group hover:bg-slate-50">
               <td className="px-4 py-3">{b.firstNames}</td>
               <td className="px-4 py-3">{b.lastNames}</td>
               <td className="px-4 py-3">
@@ -42,7 +42,7 @@ export function BeneficiaryTable({ beneficiaries, onEdit, onDelete }: Beneficiar
               <td className="px-4 py-3 font-mono">{b.documentNumber}</td>
               <td className="px-4 py-3">{formatBirthDate(b.birthDate)}</td>
               <td className="px-4 py-3">{SEX_LABELS[b.sex]}</td>
-              <td className="whitespace-nowrap px-4 py-3 text-right">
+              <td className="sticky right-0 whitespace-nowrap bg-white px-4 py-3 text-right shadow-[-8px_0_8px_-8px_rgba(15,23,42,0.2)] group-hover:bg-slate-50">
                 <button
                   type="button"
                   onClick={() => onEdit(b)}
