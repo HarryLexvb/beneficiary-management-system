@@ -1,36 +1,53 @@
+import { secondaryButton } from './buttonStyles'
+
 interface ErrorStateProps {
   message: string
   onRetry?: () => void
 }
 
-export function LoadingState({ label = 'Cargando…' }: { label?: string }) {
+/** Carga: texto accesible más filas "fantasma" con la forma de la tabla que llegará. */
+export function LoadingState({ label = 'Cargando…', skeleton = false }: { label?: string; skeleton?: boolean }) {
   return (
-    <div role="status" className="flex items-center justify-center gap-3 py-12 text-slate-600">
-      <span className="h-5 w-5 animate-spin rounded-full border-2 border-blue-700 border-t-transparent" aria-hidden="true" />
-      <span>{label}</span>
+    <div role="status" className="text-tenue">
+      <p className="flex items-center gap-3 py-2">
+        <span
+          className="h-4 w-4 animate-spin rounded-full border-2 border-sello border-t-transparent motion-reduce:animate-none"
+          aria-hidden="true"
+        />
+        {label}
+      </p>
+      {skeleton && (
+        <div aria-hidden="true" className="mt-2 divide-y divide-linea/70 border-y border-linea bg-superficie">
+          {[0, 1, 2].map((row) => (
+            <div key={row} className="flex items-center gap-6 px-4 py-4 motion-safe:animate-pulse">
+              <span className="h-3 w-1/6 rounded bg-linea" />
+              <span className="h-3 w-1/4 rounded bg-linea" />
+              <span className="h-3 w-1/6 rounded bg-linea" />
+              <span className="hidden h-3 w-1/6 rounded bg-linea sm:block" />
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
 
+/** Vacío: una ficha en blanco con borde punteado que invita a registrar. */
 export function EmptyState({ title, description }: { title: string; description?: string }) {
   return (
-    <div className="py-12 text-center">
-      <p className="font-medium text-slate-800">{title}</p>
-      {description && <p className="mt-1 text-sm text-slate-600">{description}</p>}
+    <div className="rounded-lg border-2 border-dashed border-linea px-6 py-14 text-center">
+      <p className="font-display text-xl font-semibold">{title}</p>
+      {description && <p className="mx-auto mt-2 max-w-sm text-tenue">{description}</p>}
     </div>
   )
 }
 
 export function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-4 text-red-800">
-      <p>{message}</p>
+    <div role="alert" className="rounded-lg border-l-4 border-error bg-error-fondo p-4 text-error">
+      <p className="font-medium">{message}</p>
       {onRetry && (
-        <button
-          type="button"
-          onClick={onRetry}
-          className="mt-3 rounded-md border border-red-300 bg-white px-3 py-1.5 text-sm font-medium text-red-800 hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-        >
+        <button type="button" onClick={onRetry} className={`${secondaryButton} mt-3`}>
           Reintentar
         </button>
       )}

@@ -18,7 +18,7 @@ No incluye (fuera de alcance): autenticación, paginación, búsqueda, administr
 
 | Capa | Tecnología |
 |---|---|
-| Frontend | React 19, TypeScript (strict), Vite 7, Tailwind CSS 4, TanStack Query 5, Fetch API |
+| Frontend | React 19, TypeScript (strict), Vite 7, Tailwind CSS 4, TanStack Query 5, Fetch API; fuentes autoalojadas (`@fontsource-variable`: Bricolage Grotesque y Public Sans), sin recursos remotos |
 | Backend | C#, ASP.NET Core Web API, `net8.0`, Dapper, Microsoft.Data.SqlClient, Swagger |
 | Base de datos | SQL Server (stored procedures para todo el acceso a datos) |
 | Pruebas | xUnit (backend), Vitest (frontend) |

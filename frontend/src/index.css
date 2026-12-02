@@ -1,1 +1,83 @@
 @import "tailwindcss";
+
+/* Sistema de diseño: "padrón". Papel de libro de registros, tinta azul y sello azul para la acción. */
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-papel: #eef1ea;
+  --color-superficie: #fafbf8;
+  --color-fila-hover: #f1f4fc;
+  --color-tinta: #1a2238;
+  --color-tenue: #4f5a70;
+  --color-linea: #cfd6cb;
+  --color-sello: #2347c5;
+  --color-sello-oscuro: #1b38a0;
+  --color-sello-fondo: #e3e9fb;
+  --color-error: #b3261e;
+  --color-error-fondo: #fcebe9;
+  --color-exito: #1d6b45;
+  --color-exito-fondo: #e2f3ea;
+  --color-aviso: #7a4f00;
+  --color-aviso-fondo: #fbefcf;
+}
+
+@layer base {
+  html {
+    background: var(--color-papel);
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-tinta);
+    background: var(--color-papel);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Foco visible y consistente en todo control. */
+  :focus-visible {
+    outline: 3px solid var(--color-sello);
+    outline-offset: 2px;
+  }
+}
+
+/* Movimiento: solo responde a acciones (una fila nueva, abrir un panel). */
+@keyframes fila-entra {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes panel-entra {
+  from { opacity: 0; transform: translateX(32px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dialogo-entra {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes velo-entra {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.fila-animada {
+  animation: fila-entra 280ms ease-out both;
+}
+dialog[open].panel {
+  animation: panel-entra 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+dialog[open].centrado {
+  animation: dialogo-entra 160ms ease-out;
+}
+dialog[open]::backdrop {
+  animation: velo-entra 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fila-animada,
+  dialog[open].panel,
+  dialog[open].centrado,
+  dialog[open]::backdrop {
+    animation: none;
+  }
+}

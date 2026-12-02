@@ -1,5 +1,7 @@
 import { useState, type ChangeEvent, type ReactNode, type SyntheticEvent } from 'react'
 import { ApiError } from '../../../lib/apiClient'
+import { primaryButton, secondaryButton } from '../../../components/ui/buttonStyles'
+import { CountryDot } from '../../../components/ui/CountryDot'
 import { identityDocumentLabel, type IdentityDocument } from '../../identity-documents/types/identityDocument'
 import { SEX_LABELS, type Beneficiary, type BeneficiaryPayload } from '../types/beneficiary'
 import {
@@ -23,7 +25,7 @@ interface BeneficiaryFormProps {
 }
 
 const inputClass =
-  'mt-1 block w-full rounded-md border border-slate-300 px-3 py-2 text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-blue-700 aria-[invalid=true]:border-red-500'
+  'mt-1.5 block h-11 w-full rounded-lg border-[1.5px] border-linea bg-white px-3 text-base text-tinta aria-[invalid=true]:border-error aria-[invalid=true]:bg-error-fondo/40'
 
 function initialValues(beneficiary: Beneficiary | null): FormValues {
   if (!beneficiary) {
@@ -117,9 +119,9 @@ export function BeneficiaryForm({ beneficiary, documents, onSubmit, onCancel }: 
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+    <form onSubmit={handleSubmit} noValidate className="flex min-h-full flex-col gap-5">
       {hasInactiveDocument && (
-        <p role="status" className="rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+        <p role="status" className="rounded-lg border-l-4 border-aviso bg-aviso-fondo p-3 text-sm text-aviso">
           El documento actual de este beneficiario ({beneficiary.identityDocumentAbbreviation} — {beneficiary.country})
           está inactivo. Seleccione un documento activo antes de guardar.
         </p>
@@ -170,7 +172,12 @@ export function BeneficiaryForm({ beneficiary, documents, onSubmit, onCancel }: 
             </option>
           ))}
         </select>
-        {selectedDocument && <p className="mt-1 text-xs text-slate-500">{selectedDocument.name}</p>}
+        {selectedDocument && (
+          <p className="mt-2 flex items-center gap-2 text-sm text-tenue">
+            <CountryDot country={selectedDocument.country} />
+            {selectedDocument.name}
+          </p>
+        )}
       </Field>
 
       <Field id="field-documentNumber" label="Número de documento" error={errorFor('documentNumber')}>
@@ -187,11 +194,15 @@ export function BeneficiaryForm({ beneficiary, documents, onSubmit, onCancel }: 
           aria-describedby="hint-documentNumber error-documentNumber"
           className={`${inputClass} font-mono`}
         />
-        <p id="hint-documentNumber" className="mt-1 text-xs text-slate-500">
+        <p id="hint-documentNumber" className="mt-2 text-sm text-tenue">
           {selectedDocument ? documentFormatHint(selectedDocument) : 'Seleccione primero el tipo de documento.'}
         </p>
+        {selectedDocument && (
+          <LengthGuide length={selectedDocument.length} current={values.documentNumber.trim().length} />
+        )}
       </Field>
 
+      <div className="grid gap-5 sm:grid-cols-2">
       <Field id="field-birthDate" label="Fecha de nacimiento" error={errorFor('birthDate')}>
         <input
           id="field-birthDate"
@@ -221,27 +232,19 @@ export function BeneficiaryForm({ beneficiary, documents, onSubmit, onCancel }: 
           <option value="F">{SEX_LABELS.F}</option>
         </select>
       </Field>
+      </div>
 
       {formError && (
-        <p role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+        <p role="alert" className="rounded-lg border-l-4 border-error bg-error-fondo p-3 text-sm font-medium text-error">
           {formError}
         </p>
       )}
 
-      <div className="flex justify-end gap-3 pt-2">
-        <button
-          type="button"
-          onClick={onCancel}
-          disabled={isSaving}
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-50"
-        >
+      <div className="sticky bottom-0 -mx-6 -mb-6 mt-auto flex justify-end gap-3 border-t border-linea bg-superficie px-6 py-4">
+        <button type="button" onClick={onCancel} disabled={isSaving} className={secondaryButton}>
           Cancelar
         </button>
-        <button
-          type="submit"
-          disabled={isSaving}
-          className="rounded-md bg-blue-700 px-4 py-2 text-sm font-medium text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <button type="submit" disabled={isSaving} className={primaryButton}>
           {isSaving ? 'Guardando…' : beneficiary ? 'Guardar cambios' : 'Registrar beneficiario'}
         </button>
       </div>
@@ -260,13 +263,39 @@ function Field({ id, label, error, children }: FieldProps) {
   const name = id.replace('field-', '')
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-medium text-slate-800">
+      <label htmlFor={id} className="block text-sm font-semibold">
         {label}
       </label>
       {children}
-      <p id={`error-${name}`} role={error ? 'alert' : undefined} className="mt-1 min-h-0 text-sm text-red-700">
+      <p id={`error-${name}`} role={error ? 'alert' : undefined} className="mt-1.5 text-sm font-medium text-error">
         {error}
       </p>
+    </div>
+  )
+}
+
+/**
+ * Guía visual de la longitud exigida por el tipo de documento: una barra por carácter que se llena
+ * al escribir. La longitud viene del catálogo; el mensaje accesible es el texto de ayuda de arriba.
+ */
+function LengthGuide({ length, current }: { length: number; current: number }) {
+  const filled = Math.min(current, length)
+  const exceeded = current > length
+  return (
+    <div aria-hidden="true" className="mt-2 flex items-center gap-3">
+      <div className="flex flex-1 gap-1">
+        {Array.from({ length }, (_, index) => (
+          <span
+            key={index}
+            className={`h-1.5 flex-1 rounded-full transition-colors duration-150 ${
+              exceeded ? 'bg-error' : index < filled ? 'bg-sello' : 'bg-linea'
+            }`}
+          />
+        ))}
+      </div>
+      <span className={`text-xs font-medium tabular-nums ${exceeded ? 'text-error' : 'text-tenue'}`}>
+        {current} de {length}
+      </span>
     </div>
   )
 }

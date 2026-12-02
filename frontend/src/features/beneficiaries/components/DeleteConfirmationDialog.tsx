@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { dangerButton, secondaryButton } from '../../../components/ui/buttonStyles'
 import { Modal } from '../../../components/ui/Modal'
 import { useDeleteBeneficiary } from '../hooks/useBeneficiaries'
 import type { Beneficiary } from '../types/beneficiary'
@@ -25,16 +26,16 @@ export function DeleteConfirmationDialog({ beneficiary, onClose, onDeleted }: De
 
   return (
     <Modal title="Eliminar beneficiario" onClose={onClose}>
-      <p className="text-slate-700">
+      <p className="text-tenue">
         ¿Está seguro de que desea eliminar a{' '}
-        <strong>
+        <strong className="font-semibold text-tinta">
           {beneficiary.firstNames} {beneficiary.lastNames}
         </strong>
         ? Esta acción no se puede deshacer.
       </p>
 
       {error && (
-        <p role="alert" className="mt-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+        <p role="alert" className="mt-4 rounded-lg border-l-4 border-error bg-error-fondo p-3 text-sm font-medium text-error">
           {error}
         </p>
       )}
@@ -45,7 +46,7 @@ export function DeleteConfirmationDialog({ beneficiary, onClose, onDeleted }: De
           onClick={onClose}
           disabled={deleteMutation.isPending}
           autoFocus
-          className="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 disabled:opacity-50"
+          className={secondaryButton}
         >
           Cancelar
         </button>
@@ -53,7 +54,7 @@ export function DeleteConfirmationDialog({ beneficiary, onClose, onDeleted }: De
           type="button"
           onClick={() => void handleConfirm()}
           disabled={deleteMutation.isPending}
-          className="rounded-md bg-red-700 px-4 py-2 text-sm font-medium text-white hover:bg-red-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className={dangerButton}
         >
           {deleteMutation.isPending ? 'Eliminando…' : 'Eliminar'}
         </button>

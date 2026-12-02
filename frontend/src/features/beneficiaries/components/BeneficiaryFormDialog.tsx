@@ -1,3 +1,4 @@
+import { secondaryButton } from '../../../components/ui/buttonStyles'
 import { Modal } from '../../../components/ui/Modal'
 import { ErrorState, LoadingState } from '../../../components/ui/States'
 import { useIdentityDocuments } from '../../identity-documents/hooks/useIdentityDocuments'
@@ -28,13 +29,13 @@ export function BeneficiaryFormDialog({ beneficiary, onClose, onSaved }: Benefic
   }
 
   return (
-    <Modal title={beneficiary ? 'Editar beneficiario' : 'Nuevo beneficiario'} onClose={onClose}>
+    <Modal variant="panel" title={beneficiary ? 'Editar beneficiario' : 'Nuevo beneficiario'} onClose={onClose}>
       {documents.isPending && <LoadingState label="Cargando tipos de documento…" />}
       {documents.isError && (
         <>
           <ErrorState message={documents.error.message} onRetry={() => void documents.refetch()} />
           <div className="mt-4 flex justify-end">
-            <button type="button" onClick={onClose} className="rounded-md border border-slate-300 px-4 py-2 text-sm">
+            <button type="button" onClick={onClose} className={secondaryButton}>
               Cerrar
             </button>
           </div>

@@ -3,15 +3,27 @@ import { useEffect, useId, useRef, type ReactNode } from 'react'
 interface ModalProps {
   title: string
   onClose: () => void
+  /** 'panel': panel lateral para formularios. 'center': diálogo breve centrado (confirmaciones). */
+  variant?: 'panel' | 'center'
   children: ReactNode
 }
+
+const dialogStyles = {
+  panel: 'panel m-0 ml-auto h-dvh max-h-none w-full max-w-full rounded-none shadow-2xl sm:max-w-md',
+  center: 'centrado m-auto w-[calc(100%-2rem)] max-w-md rounded-xl shadow-2xl',
+} as const
+
+const bodyStyles = {
+  panel: 'h-dvh',
+  center: 'max-h-[90dvh]',
+} as const
 
 /**
  * Diálogo modal con el elemento nativo <dialog>: el navegador gestiona el foco (queda atrapado
  * dentro), el cierre con Esc y la devolución del foco al botón que lo abrió.
  * Se monta solo cuando está abierto y se desmonta al cerrar.
  */
-export function Modal({ title, onClose, children }: ModalProps) {
+export function Modal({ title, onClose, variant = 'center', children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   // Elemento que tenía el foco al abrir (el botón que abrió el diálogo), para devolvérselo al cerrar.
@@ -33,13 +45,13 @@ export function Modal({ title, onClose, children }: ModalProps) {
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className="m-auto w-[calc(100%-2rem)] max-w-lg rounded-lg bg-white p-0 shadow-xl backdrop:bg-slate-900/50"
+      className={`${dialogStyles[variant]} bg-superficie p-0 text-tinta backdrop:bg-tinta/50`}
     >
-      <div className="max-h-[90vh] overflow-y-auto p-6">
-        <h2 id={titleId} className="mb-4 text-lg font-semibold text-slate-900">
+      <div className={`flex flex-col ${bodyStyles[variant]}`}>
+        <h2 id={titleId} className="px-6 pb-4 pt-6 font-display text-2xl font-bold tracking-tight">
           {title}
         </h2>
-        {children}
+        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-6">{children}</div>
       </div>
     </dialog>
   )
