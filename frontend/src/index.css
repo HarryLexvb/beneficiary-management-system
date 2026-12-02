@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
-/* Sistema de diseño: "padrón". Papel de libro de registros, tinta azul y sello azul para la acción. */
+/* Sistema de diseño: grises suaves, tinta casi negra y un único azul para la acción (estilo Apple). */
 @theme {
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Public Sans Variable", ui-sans-serif, system-ui, sans-serif;
 
-  --color-papel: #eef1ea;
-  --color-superficie: #fafbf8;
-  --color-fila-hover: #f1f4fc;
-  --color-tinta: #1a2238;
-  --color-tenue: #4f5a70;
-  --color-linea: #cfd6cb;
-  --color-sello: #2347c5;
-  --color-sello-oscuro: #1b38a0;
-  --color-sello-fondo: #e3e9fb;
+  --color-papel: #f5f5f7;
+  --color-superficie: #ffffff;
+  --color-fila-hover: #f5f9ff;
+  --color-tinta: #1d1d1f;
+  --color-tenue: #6e6e73;
+  --color-linea: #d2d2d7;
+  --color-sello: #0071e3;
+  --color-sello-oscuro: #0062c4;
+  --color-sello-fondo: #e8f2fd;
   --color-error: #b3261e;
   --color-error-fondo: #fcebe9;
   --color-exito: #1d6b45;
@@ -47,12 +47,8 @@
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes panel-entra {
-  from { opacity: 0; transform: translateX(32px); }
-  to { opacity: 1; transform: none; }
-}
 @keyframes dialogo-entra {
-  from { opacity: 0; transform: scale(0.97); }
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes velo-entra {
@@ -63,11 +59,8 @@
 .fila-animada {
   animation: fila-entra 280ms ease-out both;
 }
-dialog[open].panel {
-  animation: panel-entra 220ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
 dialog[open].centrado {
-  animation: dialogo-entra 160ms ease-out;
+  animation: dialogo-entra 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 dialog[open]::backdrop {
   animation: velo-entra 200ms ease-out;
@@ -75,7 +68,6 @@ dialog[open]::backdrop {
 
 @media (prefers-reduced-motion: reduce) {
   .fila-animada,
-  dialog[open].panel,
   dialog[open].centrado,
   dialog[open]::backdrop {
     animation: none;

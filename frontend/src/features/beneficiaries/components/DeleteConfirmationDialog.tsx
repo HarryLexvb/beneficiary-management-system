@@ -25,8 +25,8 @@ export function DeleteConfirmationDialog({ beneficiary, onClose, onDeleted }: De
   }
 
   return (
-    <Modal title="Eliminar beneficiario" onClose={onClose}>
-      <p className="text-tenue">
+    <Modal narrow title="Eliminar beneficiario" onClose={onClose}>
+      <p className="text-center text-tenue">
         ¿Está seguro de que desea eliminar a{' '}
         <strong className="font-semibold text-tinta">
           {beneficiary.firstNames} {beneficiary.lastNames}
@@ -40,7 +40,7 @@ export function DeleteConfirmationDialog({ beneficiary, onClose, onDeleted }: De
         </p>
       )}
 
-      <div className="mt-6 flex justify-end gap-3">
+      <div className="mt-6 flex justify-center gap-3">
         <button
           type="button"
           onClick={onClose}

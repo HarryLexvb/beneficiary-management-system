@@ -29,7 +29,7 @@ export function BeneficiaryFormDialog({ beneficiary, onClose, onSaved }: Benefic
   }
 
   return (
-    <Modal variant="panel" title={beneficiary ? 'Editar beneficiario' : 'Nuevo beneficiario'} onClose={onClose}>
+    <Modal title={beneficiary ? 'Editar beneficiario' : 'Nuevo beneficiario'} onClose={onClose}>
       {documents.isPending && <LoadingState label="Cargando tipos de documento…" />}
       {documents.isError && (
         <>

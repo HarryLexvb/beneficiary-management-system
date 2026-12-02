@@ -3,27 +3,17 @@ import { useEffect, useId, useRef, type ReactNode } from 'react'
 interface ModalProps {
   title: string
   onClose: () => void
-  /** 'panel': panel lateral para formularios. 'center': diálogo breve centrado (confirmaciones). */
-  variant?: 'panel' | 'center'
+  /** Diálogo más estrecho para confirmaciones breves. */
+  narrow?: boolean
   children: ReactNode
 }
 
-const dialogStyles = {
-  panel: 'panel m-0 ml-auto h-dvh max-h-none w-full max-w-full rounded-none shadow-2xl sm:max-w-md',
-  center: 'centrado m-auto w-[calc(100%-2rem)] max-w-md rounded-xl shadow-2xl',
-} as const
-
-const bodyStyles = {
-  panel: 'h-dvh',
-  center: 'max-h-[90dvh]',
-} as const
-
 /**
- * Diálogo modal con el elemento nativo <dialog>: el navegador gestiona el foco (queda atrapado
+ * Hoja modal centrada con el elemento nativo <dialog>: el navegador gestiona el foco (queda atrapado
  * dentro), el cierre con Esc y la devolución del foco al botón que lo abrió.
  * Se monta solo cuando está abierto y se desmonta al cerrar.
  */
-export function Modal({ title, onClose, variant = 'center', children }: ModalProps) {
+export function Modal({ title, onClose, narrow = false, children }: ModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null)
   const titleId = useId()
   // Elemento que tenía el foco al abrir (el botón que abrió el diálogo), para devolvérselo al cerrar.
@@ -45,13 +35,15 @@ export function Modal({ title, onClose, variant = 'center', children }: ModalPro
       ref={dialogRef}
       aria-labelledby={titleId}
       onClose={onClose}
-      className={`${dialogStyles[variant]} bg-superficie p-0 text-tinta backdrop:bg-tinta/50`}
+      className={`centrado m-auto w-[calc(100%-2rem)] ${
+        narrow ? 'max-w-sm' : 'max-w-lg'
+      } rounded-[28px] bg-white p-0 text-tinta shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop:bg-black/30 backdrop:backdrop-blur-sm`}
     >
-      <div className={`flex flex-col ${bodyStyles[variant]}`}>
-        <h2 id={titleId} className="px-6 pb-4 pt-6 font-display text-2xl font-bold tracking-tight">
+      <div className="flex max-h-[90dvh] flex-col">
+        <h2 id={titleId} className="px-8 pb-1 pt-8 text-center text-[1.375rem] font-semibold tracking-tight">
           {title}
         </h2>
-        <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-6">{children}</div>
+        <div className="flex min-h-0 flex-1 flex-col px-8 pb-7 pt-4">{children}</div>
       </div>
     </dialog>
   )
