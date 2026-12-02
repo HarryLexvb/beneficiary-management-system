@@ -1,3 +1,4 @@
+using BeneficiaryManagement.Api.Infrastructure;
 using BeneficiaryManagement.Api.Infrastructure.Data;
 using BeneficiaryManagement.Api.Middleware;
 using BeneficiaryManagement.Api.Repositories;
@@ -5,7 +6,9 @@ using BeneficiaryManagement.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllers();
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options =>
+        options.InvalidModelStateResponseFactory = context => InvalidRequestResponse.Create(context.ModelState));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
