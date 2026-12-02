@@ -147,6 +147,9 @@ Errores: `ProblemDetails` / `ValidationProblemDetails`, con los mensajes por cam
 - Longitud y formato del catálogo de ejemplo son ilustrativos, no las normas oficiales de cada país.
 - El proyecto compila con `net8.0` usando un SDK más reciente; se ejecuta con el runtime ASP.NET Core 8.
 - Eliminación física (no hay eliminación lógica, porque el enunciado no la pide).
+- Además de lo pedido, el catálogo tiene `UNIQUE (Abreviatura, Pais)` para que el seed sea repetible sin duplicar tipos.
+- `varchar` (como exige el enunciado) usa la página de códigos 1252: conserva tildes y ñ, pero no caracteres de otros alfabetos.
+- Los errores de formato de la solicitud (JSON ilegible, id no numérico) se responden con 400 en español, sin detalles internos.
 
 ## Pruebas
 
