@@ -42,7 +42,7 @@ El runner de integración pertenece al entorno local de auditoría y no se inclu
 - README con instalación, stack, responsabilidades por capa, diagrama de arquitectura, relación de datos, API y decisiones técnicas.
 - Workflow de GitHub Actions para ejecutar validaciones de backend y frontend en push y pull request.
 - Reporte público con resultados ejecutados, alcance y pendientes explícitos.
-- Publicación desde una instantánea con historial nuevo, sin arrastrar metadatos ni archivos de herramientas locales del historial anterior.
+- Publicación en un repositorio independiente con los 20 commits del desarrollo y la preparación de la entrega, conservando su secuencia, fechas y contenido. Se utilizó la identidad noreply de GitHub y se retiraron los trailers automáticos de coautoría de IA; posteriormente se actualizaron las referencias de clonación del README mediante un commit documental.
 
 ## Gaps y mejoras propuestas
 
@@ -60,4 +60,4 @@ El runner de integración pertenece al entorno local de auditoría y no se inclu
 
 ## Límites de la validación
 
-Las 47 pruebas backend usan fakes y no sustituyen las 44 comprobaciones con SQL real. Las 13 pruebas frontend cubren validación pura; esta ejecución no repitió pruebas visuales, accesibilidad en navegador ni E2E. No se midió cobertura porcentual, rendimiento ni carga sostenida. El workflow se valida por separado en GitHub tras publicar; los resultados locales no prueban por sí solos su ejecución en Linux.
+Las 47 pruebas backend usan fakes y no sustituyen las 44 comprobaciones con SQL real. Las 13 pruebas frontend cubren validación pura; esta ejecución no repitió pruebas visuales, accesibilidad en navegador ni E2E. No se midió cobertura porcentual, rendimiento ni carga sostenida. Tras publicar, se verificó la [ejecución de GitHub Actions correspondiente al commit `6e6d220`](https://github.com/HarryLexvb/beneficiary-management-system/actions/runs/47034525395): las validaciones de backend y frontend finalizaron satisfactoriamente en Linux. El workflow no ejecuta las comprobaciones de integración con SQL Server ni las pruebas E2E de navegador.
