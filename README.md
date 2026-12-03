@@ -63,7 +63,7 @@ beneficiary-management/
 
 ## Requisitos previos
 
-- Clonar el repositorio: `git clone https://github.com/HarryLexvb/beneficiary-management.git` y entrar con `cd beneficiary-management`.
+- Clonar el repositorio: `git clone https://github.com/HarryLexvb/beneficiary-management-system.git` y entrar con `cd beneficiary-management-system`.
 - Windows con SQL Server **LocalDB** (instancia `MSSQLLocalDB`) **o** cualquier instancia de SQL Server.
 - .NET SDK capaz de compilar `net8.0` y runtime **ASP.NET Core 8** instalado.
 - Node.js 20.19 o superior y npm.
